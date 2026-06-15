@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  jupyter:
+    build: .
+    container_name: covid-analysis
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./raw_data:/app/raw_data
+      - ./processed_data:/app/processed_data
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root --NotebookApp.token='covid2024'
+    restart: unless-stopped
+
+  # Optional: Run analysis pipeline
+  analysis:
+    build: .
+    container_name: covid-pipeline
+    volumes:
+      - ./raw_data:/app/raw_data
+      - ./processed_data:/app/processed_data
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+    command: python main.py --run-all
+    depends_on:
+      - jupyter
+    profiles:
+      - pipeline
+
+  # Optional: Streamlit dashboard
+  dashboard:
+    build: .
+    container_name: covid-dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./processed_data:/app/processed_data
+    command: streamlit run app.py --server.port=8501 --server.address=0.0.0.0
+    profiles:
+      - dashboard
