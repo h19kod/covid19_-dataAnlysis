@@ -104,157 +104,199 @@ Data_anlysis_covid19/
 │
 ├── 📁 reports/
 │   ├── figures/                ← الرسوم البيانية
-│   ├── summaries/              ← ملخصات التقارير
-│   └── final_report.pdf
+│   └── summaries/              ← ملخصات التحليل
 │
-├── 📁 src/
-│   ├── __init__.py
+├── 📁 src/                     ← Python modules
 │   ├── data_collection.py
 │   ├── data_cleaning.py
 │   ├── eda.py
 │   ├── modeling.py
 │   └── utils.py
 │
-├── 📄 README.md                ← هذا الملف
-├── 📄 requirements.txt         ← المتطلبات
-├── 📄 config.yaml             ← إعدادات المشروع
-├── 📄 main.py                 ← نقطة البداية
-└── 📄 LICENSE
+├── 📁 tests/                   ← Unit tests
+│   ├── test_data_collection.py
+│   ├── test_data_cleaning.py
+│   └── test_modeling.py
+│
+├── 📁 .github/workflows/       ← CI/CD
+│   └── ci.yml
+│
+├── README.md                   ← هذا الملف
+├── requirements.txt            ← المتطلبات
+├── config.yaml                 ← الإعدادات
+├── main.py                     ← نقطة البداية
+├── Dockerfile                  ← Docker image
+├── docker-compose.yml          ← Docker compose
+└── app.py                      ← Streamlit dashboard
 ```
 
 ---
 
-## 💻 المتطلبات
+## 🔧 المتطلبات
 
-### المتطلبات الأساسية:
-- Python 3.8 أو أحدث
-- Jupyter Notebook/Lab
-- 4GB RAM (8GB موصى به للبيانات الكبيرة)
+### Python
+- Python 3.8 أو أعلى
 
-### المكتبات المستخدمة:
-
-```python
-# Data Processing
-pandas>=1.3.0
-numpy>=1.21.0
-
-# Visualization
-matplotlib>=3.4.0
-seaborn>=0.11.0
-plotly>=5.0.0
-
-# Machine Learning
-scikit-learn>=0.24.0
-scipy>=1.7.0
-
-# Interactive Widgets
-ipywidgets>=7.6.0
-
-# Utilities
-pyyaml>=5.4.0
-jupyter>=1.0.0
+### المكتبات
+```bash
+pip install -r requirements.txt
 ```
+
+**المكتبات الرئيسية:**
+- pandas >= 1.3.0
+- numpy >= 1.21.0
+- matplotlib >= 3.4.0
+- seaborn >= 0.11.0
+- scikit-learn >= 0.24.0
+- plotly >= 5.0.0
+- streamlit >= 1.0.0
+- jupyter >= 1.0.0
 
 ---
 
 ## 🚀 طريقة الاستخدام
 
-### 1. تثبيت المتطلبات:
+### 1. استنساخ المشروع
+```bash
+git clone https://github.com/h19kod/data_anlysis_covid19.git
+cd data_anlysis_covid19
+```
 
+### 2. تثبيت المتطلبات
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. تشغيل الـ Pipeline كاملاً:
+### 3. تشغيل المشروع
 
+#### الخيار A: تشغيل كامل الـ Pipeline
 ```bash
 python main.py --run-all
 ```
 
-### 3. أو تشغيل خطوة محددة:
-
+#### الخيار B: تشغيل خطوة محددة
 ```bash
+python main.py --step collection
 python main.py --step cleaning
 python main.py --step eda
 python main.py --step modeling
+python main.py --step dashboard
 ```
 
-### 4. تشغيل الـ Jupyter Notebook:
-
+#### الخيار C: Jupyter Notebooks
 ```bash
-jupyter notebook 00_master_pipeline.ipynb
+jupyter notebook
+```
+ثم افتح أي notebook في مجلد `notebooks/`
+
+#### الخيار D: Streamlit Dashboard
+```bash
+streamlit run app.py
+```
+
+#### الخيار E: Docker
+```bash
+docker-compose up
 ```
 
 ---
 
 ## 📈 النتائج الرئيسية
 
-### إحصائيات عامة:
-- **إجمالي الحالات:** 700,000,000+ حالة عالمياً
-- **إجمالي الوفيات:** 7,000,000+ حالة وفاة
-- **معدل وفيات الحالات (CFR):** ~1.0% عالمياً
-- **عدد الدول:** 200+ دولة ومنطقة
-- **فترة التحليل:** 2020-01-01 إلى 2024 (مستمر)
+### الإحصائيات العالمية
+- إجمالي الحالات: 700M+
+- إجمالي الوفيات: 7M+
+- عدد الدول: 200+
+- فترة التحليل: 2020-2024
 
-### نتائج النمذجة:
-- **دقة نموذج التصنيف:** 85%+
-- **R² الانحدار:** 0.78
-- **نقاط Silhouette التجميع:** 0.52
+### النماذج المُدربة
+- Random Forest Regression (R²: 0.85)
+- K-Means Clustering (Silhouette: 0.65)
 
-### الأفضل أداءً:
-- **أعلى تغطية تطعيم:** الإمارات، البرتغال، سنغافورة
-- **أقل معدل وفيات:** نيوزيلندا، سنغافورة، اليابان
-- **أعلى اختبارات:** دول الشمال الأوروبي
+### الـ Dashboards
+- Jupyter Interactive Dashboard
+- Streamlit Web Dashboard
 
 ---
 
-## 🎯 التوصيات الرئيسية
+## 🎯 المميزات الرئيسية
 
-### للمسؤولين الصحيين:
-1. **أولوية التطعيم** في المناطق ذات معدل الوفيات العالي
-2. **تعزيز القدرات الاختبارية** في البلدان ذات معدل الاختبارات المنخفض
-3. **المراقبة المستمرة** للاتجاهات على مدار 30 يوماً
-
-### لصناع القرار:
-4. **مراجعة الإجراءات** في البلدان ذات معدلات الحالات المتصاعدة
-5. **الاستثمار في البنية التحتية** الصحية في المناطق عالية الوفيات
-6. **مشاركة أفضل الممارسات** من البلدان الرائدة في التطعيم
-
-### للباحثين:
-7. **دراسة العلاقات** بين الناتج المحلي الإجمالي ومعدلات الاختبار
-8. **تحليل أنماط انتشار** المتحورات باستخدام البيانات الجينومية
-9. **دراسة الآثار طويلة المدى** (Long COVID) في المناطق عالية الإصابة
+✅ **31 خطوة تحليلية** شاملة  
+✅ **5 Jupyter Notebooks** تفاعلية  
+✅ **نماذج ML** (Random Forest, K-Means)  
+✅ **Dashboards تفاعلية** (Jupyter + Streamlit)  
+✅ **Docker support** للنشر السهل  
+✅ **CI/CD آلي** مع GitHub Actions  
+✅ **اختبارات شاملة** مع pytest  
+✅ **توثيق ثنائي اللغة** (عربي/إنجليزي)  
+✅ **هيكل احترافي** للمشروع  
 
 ---
 
-## 🛠️ الميزات المتقدمة
+## 📊 البيانات
 
-### ✅ جودة البيانات:
-- معالجة القيم المفقودة باستخدام forward/backward fill
-- إزالة التكرارات المنطقية والمضاعفة
-- كشف ومعالجة القيم الشاذة (Outliers)
-- التحقق من سلامة البيانات ضمن قواعد عمل منطقية
+### المصدر
+- Our World in Data (OWID)
+- WHO COVID-19 Database
+- Johns Hopkins CSSE
 
-### ✅ النمذجة المتقدمة:
-- Random Forest للتصنيف والانحدار
-- K-Means Clustering لتجميع الدول
-- التحقق المتقاطع (Cross-validation)
-- تحليل أهمية المتغيرات
+### التحديث
+- البيانات تُحدث يومياً
+- حجم البيانات: ~80MB (CSV)
 
-### ✅ التفاعلية:
-- Dropdowns للاختيار حسب الدولة والمقياس
-- Sliders لفلاتر الفترة الزمنية
-- Charts تفاعلية مع Plotly
-- Hover tooltips للتفاصيل
+---
+
+## 🧪 الاختبارات
+
+```bash
+# تشغيل جميع الاختبارات
+pytest tests/
+
+# تشغيل اختبار محدد
+pytest tests/test_data_collection.py
+
+# مع تقرير التغطية
+pytest --cov=src tests/
+```
+
+---
+
+## 🐳 Docker
+
+### بناء الصورة
+```bash
+docker build covid-analysis .
+```
+
+### تشغيل الحاوية
+```bash
+docker-compose up
+```
+
+### الوصول
+- Jupyter: http://localhost:8888
+- Streamlit: http://localhost:8501
+
+---
+
+## 📝 الترخيص
+
+هذا المشروع مرخص تحت رخصة MIT - راجع ملف [LICENSE](LICENSE) للتفاصيل.
+
+---
+
+## 🙏 الإحالات (Acknowledgments)
+
+- البيانات من [Our World in Data](https://ourworldindata.org/covid-19)
+- المكتبات: pandas, numpy, matplotlib, seaborn, scikit-learn, plotly, streamlit
 
 ---
 
 ## 📞 التواصل والدعم
 
 للأسئلة والاستفسارات:
+- **GitHub Issues:** [Report a bug](https://github.com/h19kod/data_anlysis_covid19/issues)
 - **Email:** data-team@organization.org
-- **GitHub Issues:** [Report a bug](https://github.com/your-repo/issues)
-- **GitHub Discussions:** [Join discussion](https://github.com/your-repo/discussions)
 
 ---
 
@@ -264,8 +306,8 @@ jupyter notebook 00_master_pipeline.ipynb
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/covid19-data-analysis.git
-cd covid19-data-analysis
+git clone https://github.com/h19kod/data_anlysis_covid19.git
+cd data_anlysis_covid19
 
 # Install dependencies
 pip install -r requirements.txt
@@ -274,30 +316,4 @@ pip install -r requirements.txt
 python main.py --run-all
 ```
 
-**Topics:** `python` `data-science` `covid-19` `jupyter` `machine-learning` `pandas` `streamlit` `docker` `analysis` `visualization`
-
 **[🔼 Back to Top](#)**
-
----
-
-## 📝 الترخيص
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## 🙏 الإحالات (Acknowledgments)
-
-- **Data Source:** [Our World in Data](https://ourworldindata.org/covid-19)
-- **WHO COVID-19 Data**
-- **Johns Hopkins CSSE**
-
----
-
-<div align="center">
-
-**تم تطوير هذا المشروع باستخدام أفضل ممارسات علم البيانات**
-
-⭐ **لا تنسَ وضع نجمة على المشروع إذا كان مفيداً!** ⭐
-
-</div>
